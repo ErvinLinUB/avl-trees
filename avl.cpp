@@ -25,7 +25,7 @@ struct AVLNode {
 
 // Get the height of a node (returns 0 if node is null)
 int height(AVLNode* n) {
-   
+   return n ? n->height : 0;
 }
 
 // Calculate balance factor: height(left subtree) - height(right subtree)
