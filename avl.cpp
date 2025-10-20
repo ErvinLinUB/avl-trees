@@ -60,14 +60,16 @@ AVLNode* rotateRight(AVLNode* y) {
 // Left Rotation
 // Used when right subtree is heavier (Right-Right case)
 AVLNode* rotateLeft(AVLNode* x) {
-   
+    AVLNode* y = x->right;       // y will be our new root node
+    AVLNode* T2 = y->left;     // if y has a left child we need to move it
     
     // Perform rotation
-   
-    
-    // Update heights
-    
-    
+    y->left = x;        // the old root node moves down and become a child
+    x->right = T2;       // if the new root node had a left child it is moved
+   // Update heights of old and new root nodes
+    updateHeight(y);
+    updateHeight(x);
+
     return y;  // New root of this subtree
 }
 
