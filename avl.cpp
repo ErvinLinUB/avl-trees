@@ -76,35 +76,46 @@ AVLNode* rotateLeft(AVLNode* x) {
 // Insert a new key into the AVL tree
 // Returns the new root of the subtree
 AVLNode* insert(AVLNode* node, int key) {
-    // 1. Perform standard BST insertion
-    
-    
-    
+    if (!node) {
+        return new AVLNode(key);
+    }
+
+    if (key < node->key)
+        node->left = insert(node->left, key);
+    else if (key > node->key)
+        node->right = insert(node->right, key);
+    else
+        return node; // Duplicate keys not allowed
+
     // 2. Update height of this ancestor node
-   
-   
+    updateHeight(node);
     
     // 3. Get the balance factor to check if this node became unbalanced
-   
-   
-   
+    int balance = getBalance(node);
+
     // 4. If unbalanced, there are 4 cases:
-    
     // Left Left Case: Right rotation needed
-   
-    
+    if(balance > 1 && key < node->left->key)
+        return rotateRight(node);
+
     // Right Right Case: Left rotation needed
-    
-    
-    
+    if (balance < -1 && key > node->right->key)
+        return rotateLeft(node);
+
     // Left Right Case: Left rotation on left child, then right rotation
-    
-    
+    if (balance > 1 && key > node->left->key) {
+        node->left = rotateLeft(node->left);
+        return rotateRight(node);
+    }
+
     // Right Left Case: Right rotation on right child, then left rotation
-    
-    
-    // Return the (unchanged) node pointer
-   
+    if (balance < -1 && key < node->right->key) {
+        node->right = rotateRight(node->right);
+        return rotateLeft(node);
+    }
+
+    // Insert was a good one return the (unchanged) node pointer
+    return node;
 }
 
 // Find the node with minimum key value (leftmost node)
