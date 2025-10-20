@@ -9,11 +9,18 @@ int max(int a, int b) {
 
 // AVLNode structure represents each node in the AVL tree
 struct AVLNode {
-    // AVL data model
-    
-    
-    // Traditional constructor
-   
+    int key; 
+    int height;  // height of subtree rooted here(height so far)
+    AVLNode* left;
+    AVLNode* right;
+
+    // Constructor
+    AVLNode(int k) {
+        key = k;
+        height = 1;
+        left = nullptr;
+        right = nullptr;
+    }
 };
 
 // Get the height of a node (returns 0 if node is null)
