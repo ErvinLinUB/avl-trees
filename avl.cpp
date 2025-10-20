@@ -31,7 +31,7 @@ int height(AVLNode* n) {
 // Calculate balance factor: height(left subtree) - height(right subtree)
 // Balance factor should be -1, 0, or 1 for a balanced AVL tree
 int getBalance(AVLNode* n) {
-   
+   return n ? height(n->left) - height(n->right) : 0;
 }
 
 // Update the height of a node based on its children's heights
