@@ -36,7 +36,9 @@ int getBalance(AVLNode* n) {
 
 // Update the height of a node based on its children's heights
 void updateHeight(AVLNode* n) {
-   
+       if (n) {
+        n->height = 1 + max(height(n->left), height(n->right));
+    }
 }
 
 // Right Rotation
